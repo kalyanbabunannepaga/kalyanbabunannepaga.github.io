@@ -165,5 +165,20 @@ document.querySelectorAll('.mini').forEach(m=>loop(m,[...m.querySelectorAll('but
 </script>
 <style>.college{display:inline-block;margin:4px 0 10px;padding:8px 18px;border-radius:99px;font-weight:700;color:#fff;background:linear-gradient(100deg,#0066cc,#7a3fd0)}
 .campus{display:flex;gap:16px;align-items:center;text-align:left;margin:0 0 16px;padding:22px;border-radius:24px;color:#fff;background:linear-gradient(120deg,#0066cc,#7a3fd0)}.campus b{font-size:2.8rem}.campus h3{margin:4px 0;color:#fff}.campus p{margin:0;color:#fff}</style>
+<style>nav{gap:2px;padding:6px;flex-wrap:nowrap;align-items:center}nav a,nav button{position:relative;z-index:1;padding:7px 11px;border-radius:99px;-webkit-tap-highlight-color:transparent}nav button{padding:7px 11px}
+nav a.cur{font-weight:600;color:var(--accent)}
+.pill{position:absolute;left:0;top:0;width:0;height:0;border-radius:99px;pointer-events:none;background:linear-gradient(180deg,#ffffff55,#8884);border:1px solid var(--rim);box-shadow:inset 0 1px 1px #fff9,0 4px 14px -6px #0008;transition:transform .45s cubic-bezier(.3,1.4,.5,1),width .45s cubic-bezier(.3,1.4,.5,1),opacity .2s;opacity:0}
+.pill.squish{filter:brightness(1.15)}@media (prefers-reduced-motion:reduce){.pill{transition:none}}
+@media (max-width:370px){nav a,nav button{padding:7px 7px}}</style>
+<script>
+(()=>{const nav=document.querySelector('nav'),links=[...nav.querySelectorAll('a')],pill=document.createElement('span');pill.className='pill';pill.setAttribute('aria-hidden','true');nav.appendChild(pill);
+let cur=null,hold=0;
+function set(a){cur=a;links.forEach(l=>{l.classList.toggle('cur',l===a);l===a?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current')});
+if(!a){pill.style.opacity=0;return}pill.style.opacity=1;pill.style.width=a.offsetWidth+'px';pill.style.height=a.offsetHeight+'px';pill.style.transform=`translate(${a.offsetLeft}px,${a.offsetTop}px)`}
+function spy(){if(Date.now()<hold)return;let a=null;for(const l of links){const t=document.querySelector(l.getAttribute('href'));if(t&&t.getBoundingClientRect().top<innerHeight*.4)a=l}
+if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)a=links[links.length-1];if(a!==cur)set(a)}
+links.forEach(l=>l.addEventListener('click',()=>{hold=Date.now()+900;set(l);pill.classList.add('squish');setTimeout(()=>pill.classList.remove('squish'),250);setTimeout(spy,950)}));
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',()=>set(cur));spy()})();
+</script>
 </body>
 </html>
