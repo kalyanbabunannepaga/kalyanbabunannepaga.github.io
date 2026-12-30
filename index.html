@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -187,5 +187,6 @@ addEventListener('scroll',spy,{passive:true});addEventListener('resize',()=>set(
 h1,section h2,.demo h2{text-wrap:balance}
 h1,section h2,.demo h2,section h2 span,.demo h2 span{background:linear-gradient(90deg,#0a84ff,#7a3fd0,#e0457b,#0a9f8a,#0a84ff) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flowtext 8s linear infinite}
 @keyframes flowtext{to{background-position:150% 0}}@media (prefers-reduced-motion:reduce){h1,section h2,.demo h2,h2 span{animation:none}}</style>
+<style>:root[data-theme="dark"] :is(h1,section h2,.demo h2,section h2 span,.demo h2 span){background-image:linear-gradient(90deg,#6cc4ff,#c4a5ff,#ff9ccf,#6ff0d8,#6cc4ff)}</style>
 </body>
 </html>
