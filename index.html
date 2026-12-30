@@ -52,6 +52,7 @@ nav{position:sticky;top:8px;margin:8px auto 0;width:max-content;max-width:calc(1
 @media (prefers-reduced-transparency:reduce){.box,.card,.tags li,.node,.btn:not(.solid),nav{background:var(--card);backdrop-filter:none}}
 @media (prefers-reduced-motion:reduce){body::before{animation:none}}
 </style>
+<style>.pipe{position:relative;padding-top:20px}#msg{position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 18px/1 system-ui;color:#fff;background:#0071e3;box-shadow:0 8px 20px -6px #0071e3;opacity:0;pointer-events:none;transition:transform .7s cubic-bezier(.4,0,.2,1),background .2s,opacity .2s;z-index:2}#msg.show{opacity:1}#msg.bad{background:#d9480f;box-shadow:0 8px 20px -6px #d9480f}#msg.ok{background:#0f8a5f;box-shadow:0 8px 20px -6px #0f8a5f}.node.err{animation:shake .4s}@keyframes shake{25%{translate:-6px}75%{translate:6px}}@media (prefers-reduced-motion:reduce){#msg{transition:none}.node.err{animation:none}}</style>
 </head>
 <body>
 <nav aria-label="Sections"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a><button id="theme" type="button">Theme</button></nav>
@@ -89,11 +90,15 @@ const nodes=['n1','n2','n3','n4'].map($);
 const mark=(i,c)=>{nodes.forEach(n=>n.classList.remove('on','err','good'));if(i!==null)nodes[i].classList.add(c)};
 const say=t=>$('log').textContent=t;
 function sync(){$('count').textContent=waiting;$('send').disabled=$('fail').disabled=busy;$('retry').disabled=busy||!waiting}
+const msg=document.createElement('i');msg.id='msg';msg.setAttribute('aria-hidden','true');document.querySelector('.pipe').append(msg);
+const fly=(i,icon,state='')=>{const n=nodes[i];msg.textContent=icon;msg.className='show '+state;msg.style.transform=`translate(${n.offsetLeft+n.offsetWidth/2-19}px,${n.offsetTop-19}px)`};
 async function run(fails,isRetry){busy=true;sync();
-if(!isRetry){mark(0,'on');say('The order service sends an event.');await sleep(600)}
-mark(1,'on');say('Kafka holds the event until a service reads it.');await sleep(700);
-if(fails){mark(2,'err');say('The email service fails to handle it.');await sleep(800);waiting++;mark(3,'err');say('The full event is saved, so nothing is lost. Press "Retry failed".')}
-else{mark(2,'good');if(isRetry)waiting--;say(isRetry?'Retry worked. The saved event is now handled.':'The confirmation email is sent.')}
+msg.style.transition='none';fly(isRetry?3:0,'\u2709');msg.offsetWidth;msg.style.transition='';
+if(!isRetry){mark(0,'on');say('The order service sends an event.');await sleep(700);fly(1,'\u2709');await sleep(800);mark(1,'on');say('Kafka holds the event until a service reads it.');await sleep(600)}
+else{mark(3,'on');say('The saved event is sent again.');await sleep(600)}
+fly(2,'\u2709');await sleep(800);
+if(fails){mark(2,'err');fly(2,'\u2715','bad');say('Delivery failed. The email service could not handle it.');await sleep(1200);fly(3,'\u2709','bad');await sleep(800);waiting++;mark(3,'err');say('The full event is saved, so nothing is lost. Press "Retry failed".')}
+else{mark(2,'good');fly(2,'\u2713','ok');if(isRetry)waiting--;say(isRetry?'Retry worked. The saved event is now delivered.':'Delivered. The confirmation email is sent.')}
 busy=false;sync()}
 $('send').onclick=()=>run(false);$('fail').onclick=()=>run(true);$('retry').onclick=()=>run(false,true);
 const groups={Main:['Java','Spring Boot','Apache Kafka','Microservices','PostgreSQL','MongoDB','Docker','Kubernetes','AWS','MCP','Twilio'],Backend:['Java','Spring Boot','Spring MVC','Spring Security','Hibernate/JPA','REST APIs','GraphQL','Microservices'],Messaging:['Apache Kafka','Confluent','Dead-letter topics','Event-driven architecture','Distributed systems'],Data:['PostgreSQL','Oracle','MySQL','MongoDB','Liquibase'],Cloud:['AWS','Docker','Kubernetes','Jenkins','CI/CD','Keycloak (OAuth2/OIDC)'],AI:['MCP','LLM function calling','AI-assisted development (Claude Code)'],Testing:['JUnit 5','Mockito','SonarQube','Git','Maven','Gradle']};
