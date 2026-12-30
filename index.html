@@ -180,5 +180,12 @@ if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)a=links[links.le
 links.forEach(l=>l.addEventListener('click',()=>{hold=Date.now()+900;set(l);pill.classList.add('squish');setTimeout(()=>pill.classList.remove('squish'),250);setTimeout(spy,950)}));
 addEventListener('scroll',spy,{passive:true});addEventListener('resize',()=>set(cur));spy()})();
 </script>
+<style>@media (min-width:760px){
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.pipe .node{grid-column:auto;grid-row:auto;margin:0;width:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));overflow:visible;gap:16px}.cards .card{width:auto;min-width:0;min-height:0}}</style>
+<style>@media (min-width:760px){.cards{grid-auto-flow:row;grid-auto-columns:auto}}
+h1,section h2,.demo h2{text-wrap:balance}
+h1,section h2,.demo h2,section h2 span,.demo h2 span{background:linear-gradient(90deg,#0a84ff,#7a3fd0,#e0457b,#0a9f8a,#0a84ff) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flowtext 8s linear infinite}
+@keyframes flowtext{to{background-position:150% 0}}@media (prefers-reduced-motion:reduce){h1,section h2,.demo h2,h2 span{animation:none}}</style>
 </body>
 </html>
