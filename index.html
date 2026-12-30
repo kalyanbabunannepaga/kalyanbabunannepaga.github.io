@@ -59,12 +59,13 @@ nav{position:sticky;top:8px;margin:8px auto 0;width:max-content;max-width:calc(1
 <main>
 <section class="hero"><img src="photo.jpg" alt="Kalyan Babu Nannepaga" width="168" height="168">
 <p class="role">Java Backend Engineer · Hyderabad</p><h1>Kalyan Babu Nannepaga</h1>
+<p class="college"><span aria-hidden="true">&#127891;</span> NIT Bhopal (MANIT) · B.Tech 2023</p>
 <p class="lead">Spring Boot, Kafka and AI tooling. Three years of building backend services for banking.</p>
 <div class="row"><button class="btn solid" type="button" id="open-cv">View resume</button><a class="btn" href="https://github.com/kalyanbabunannepaga" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://linkedin.com/in/kalyannannepaga" target="_blank" rel="noopener">LinkedIn</a></div>
 </section>
 <div class="demo">
 <h2>Try it. <span>See a failed event recover.</span></h2><div class="box">
-<div>A demo with an online shop order. Send an order, or make one fail.</div>
+<div>A demo with an online shop order. Watch it succeed, fail and retry. Tap to pause.</div>
 <div class="pipe">
 <div class="node" id="n1">Order service<small>sends event</small></div>
 <div class="node" id="n2">Kafka topic<small>holds event</small></div>
@@ -75,10 +76,10 @@ nav{position:sticky;top:8px;margin:8px auto 0;width:max-content;max-width:calc(1
 <p class="log" id="log" aria-live="polite">Nothing sent yet.</p>
 </div></div>
 <div class="demo" id="calls"><h2>Call it. <span>See a Twilio call become a summary.</span></h2><div class="box">
-<div>A demo with a made-up shop support call. No real call is placed.</div>
+<div>A demo with a made-up shop support call. No real call is placed. Tap to pause.</div>
 <div class="tile" id="tile" aria-hidden="true"><b>&#128222;</b><span>Ready</span></div>
 <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<p id="said" class="said">Press a button to start a call.</p>
+<p id="said" class="said">The call starts on its own.</p>
 <div class="row"><button class="btn solid" type="button" id="call">Start call</button><button class="btn" type="button" id="miss">Call with no answer</button></div>
 <p class="log" id="calllog" aria-live="polite"></p></div></div>
 <style>.tile{width:132px;height:132px;margin:18px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:32px;border:3px solid var(--rim);background:var(--glass);font-weight:600;transition:border-color .3s}.tile b{font-size:3.4rem;line-height:1.2}.tile.on{border-color:var(--fill)}.tile.done{border-color:var(--ok)}.tile.bad{border-color:var(--bad)}.tile.flip b{animation:pop .45s ease-out}@keyframes pop{from{transform:scale(.2) rotate(-40deg);opacity:0}70%{transform:scale(1.2)}}@media (prefers-reduced-motion:reduce){.tile.flip b{animation:none}}
@@ -104,7 +105,7 @@ g('call').onclick=()=>call(true);g('miss').onclick=()=>call(false)})();
 <section id="experience"><h2>The work. <span>Software Engineer at CGI, since 2023.</span></h2><div class="cards" tabindex="0"><article class="card"><p class="kicker">Recovery</p><h3>Failed events, saved.</h3><p>Built a MongoDB store for failed Kafka events so they can be retried and recovered.</p></article><article class="card"><p class="kicker">Twilio proof of concept</p><h3>Twilio dialer, with call summaries.</h3><p>Built a POC that transcribes and summarizes calls asynchronously, with LLM redaction, MongoDB storage and a dedicated service that keeps backend APIs isolated from Twilio.</p></article><article class="card"><p class="kicker">AI</p><h3>Tools for AI agents.</h3><p>Build MCP tools that let an AI agent retrieve data from backend APIs.</p></article><article class="card"><p class="kicker">Services</p><h3>Banking microservices.</h3><p>Develop Java and Spring Boot REST microservices for a banking collections platform.</p></article><article class="card"><p class="kicker">Upgrade</p><h3>Routing, repaired.</h3><p>Fixed Kafka message routing that broke during a Spring Boot 2 to 3 upgrade.</p></article></div></section>
 <section id="projects"><h2>Projects. <span>Built from scratch.</span></h2><div class="cards" tabindex="0"><article class="card"><p class="kicker">2026</p><h3>Jarvis. A Java AI coding agent.</h3><p>Java 17 and Spring Boot command-line agent for Claude, OpenAI, Gemini and Groq. Six tools, approval before shell commands, 200+ tests.</p><a href="https://github.com/kalyanbabunannepaga/jarvis" target="_blank" rel="noopener">View code on GitHub ›</a><div class="mini" data-k="jarvis"><div class="tile" aria-live="polite"><b>&#9654;&#65039;</b><span>Demo</span></div><div class="row"><button class="btn solid" type="button" data-ok="1">Play</button><button class="btn" type="button" data-ok="0">Show failure</button></div></div></article><article class="card"><p class="kicker">2023</p><h3>FitConnect. Gym management.</h3><p>Spring Boot REST APIs for members, slot booking, payments and real-time chat, with MongoDB and MySQL.</p><div class="mini" data-k="fit"><div class="tile" aria-live="polite"><b>&#9654;&#65039;</b><span>Demo</span></div><div class="row"><button class="btn solid" type="button" data-ok="1">Play</button><button class="btn" type="button" data-ok="0">Show failure</button></div></div></article></div></section>
 <section id="skills"><h2>Skills. <span>Pick a category.</span></h2><div class="row chips" id="chips"></div><ul class="tags" id="tags"><li>Java</li><li>Spring Boot</li><li>Apache Kafka</li><li>Microservices</li><li>PostgreSQL</li><li>MongoDB</li><li>Docker</li><li>Kubernetes</li><li>AWS</li><li>MCP</li><li>Twilio</li></ul></section>
-<section><h2>Recognition. <span>Awards and education.</span></h2><div class="cards" tabindex="0"><a class="card" style="color:inherit;text-decoration:none;display:block" href="https://www.linkedin.com/feed/update/urn:li:activity:7505678766560477184/" target="_blank" rel="noopener"><p class="kicker">Q3 2026</p><h3>CGI Star Award</h3><p>Individual performance and project delivery.</p><p style="color:var(--fill);font-weight:600">See the LinkedIn post &#8599;</p></a><a class="card" style="color:inherit;text-decoration:none;display:block" href="https://www.linkedin.com/feed/update/urn:li:activity:7295680450901983233/" target="_blank" rel="noopener"><p class="kicker">Q1 2025</p><h3>CGI Bronze Medal</h3><p>Performance and contribution.</p><p style="color:var(--fill);font-weight:600">See the LinkedIn post &#8599;</p></a><article class="card"><p class="kicker">2019 to 2023</p><h3>B.Tech, Electrical Engineering</h3><p>MANIT Bhopal.</p></article></div></section>
+<section><h2>Recognition. <span>Awards and education.</span></h2><div class="campus"><b aria-hidden="true">&#127891;</b><div><p>2019 to 2023</p><h3>Maulana Azad National Institute of Technology (NIT), Bhopal</h3><p>B.Tech, Electrical Engineering</p></div></div><div class="cards" tabindex="0"><a class="card" style="color:inherit;text-decoration:none;display:block" href="https://www.linkedin.com/feed/update/urn:li:activity:7505678766560477184/" target="_blank" rel="noopener"><p class="kicker">Q3 2026</p><h3>CGI Star Award</h3><p>Individual performance and project delivery.</p><p style="color:var(--fill);font-weight:600">See the LinkedIn post &#8599;</p></a><a class="card" style="color:inherit;text-decoration:none;display:block" href="https://www.linkedin.com/feed/update/urn:li:activity:7295680450901983233/" target="_blank" rel="noopener"><p class="kicker">Q1 2025</p><h3>CGI Bronze Medal</h3><p>Performance and contribution.</p><p style="color:var(--fill);font-weight:600">See the LinkedIn post &#8599;</p></a></div></section>
 <section id="contact"><h2>Say hello. <span>Open an email.</span></h2><p>Email me at <a href="mailto:kalyanbabunannepaga@gmail.com">kalyanbabunannepaga@gmail.com</a></p><button class="btn solid" type="button" id="copy">Copy email</button></section>
 </main>
 <footer>Kalyan Babu Nannepaga</footer>
@@ -124,7 +125,7 @@ msg.style.transition='none';fly(isRetry?3:0,'\u2709');msg.offsetWidth;msg.style.
 if(!isRetry){mark(0,'on');say('The order service sends an event.');await sleep(700);fly(1,'\u2709');await sleep(800);mark(1,'on');say('Kafka holds the event until a service reads it.');await sleep(600)}
 else{mark(3,'on');say('The saved event is sent again.');await sleep(600)}
 fly(2,'\u2709');await sleep(800);
-if(fails){mark(2,'err');fly(2,'\u2715','bad');say('Delivery failed. The email service could not handle it.');await sleep(1200);fly(3,'\u2709','bad');await sleep(800);waiting++;mark(3,'err');say('The full event is saved, so nothing is lost. Press "Retry failed".')}
+if(fails){mark(2,'err');fly(2,'\u2715','bad');say('Delivery failed. The email service could not handle it.');await sleep(1200);fly(3,'\u2709','bad');await sleep(800);waiting++;mark(3,'err');say('The full event is saved, so nothing is lost. It will be retried.')}
 else{mark(2,'good');fly(2,'\u2713','ok');if(isRetry)waiting--;say(isRetry?'Retry worked. The saved event is now delivered.':'Delivered. The confirmation email is sent.')}
 busy=false;sync()}
 $('send').onclick=()=>run(false);$('fail').onclick=()=>run(true);$('retry').onclick=()=>run(false,true);
@@ -151,5 +152,18 @@ btns.forEach(x=>x.onclick=async()=>{btns.forEach(y=>y.disabled=true);const ok=x.
 for(let i=0;i<list.length;i++){t.className='tile '+(i<list.length-1?'on':ok?'done':'bad');t.firstElementChild.textContent=list[i][0];t.lastElementChild.textContent=list[i][1];void t.offsetWidth;t.classList.add('flip');await new Promise(r=>setTimeout(r,900))}
 btns.forEach(y=>y.disabled=false)})})})();
 </script>
+<style>.demo .box .row,.mini .row{display:none}.demo .box,.mini{cursor:pointer}.paused{opacity:.7}</style>
+<script>
+(()=>{const wait=t=>new Promise(r=>setTimeout(r,t)),q=s=>document.querySelector(s);
+function loop(area,btns){let seen=false,paused=false;new IntersectionObserver(e=>seen=e[0].isIntersecting,{threshold:.3}).observe(area);
+area.addEventListener('click',e=>{if(!e.isTrusted)return;paused=!paused;area.classList.toggle('paused',paused)});
+(async()=>{let i=0;for(;;){await wait(400);if(!seen||paused||document.hidden||btns.some(b=>b.id!=='retry'&&b.disabled))continue;const b=btns[i%btns.length];if(b.disabled)continue;b.click();i++;
+do{await wait(400)}while(btns[0].disabled);await wait(2200)}})()}
+loop(q('#n1').closest('.box'),[q('#send'),q('#fail'),q('#retry')]);
+loop(q('#calls .box'),[q('#call'),q('#miss')]);
+document.querySelectorAll('.mini').forEach(m=>loop(m,[...m.querySelectorAll('button')]))})();
+</script>
+<style>.college{display:inline-block;margin:4px 0 10px;padding:8px 18px;border-radius:99px;font-weight:700;color:#fff;background:linear-gradient(100deg,#0066cc,#7a3fd0)}
+.campus{display:flex;gap:16px;align-items:center;text-align:left;margin:0 0 16px;padding:22px;border-radius:24px;color:#fff;background:linear-gradient(120deg,#0066cc,#7a3fd0)}.campus b{font-size:2.8rem}.campus h3{margin:4px 0;color:#fff}.campus p{margin:0;color:#fff}</style>
 </body>
 </html>
