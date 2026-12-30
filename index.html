@@ -74,6 +74,31 @@ nav{position:sticky;top:8px;margin:8px auto 0;width:max-content;max-width:calc(1
 <div class="row"><button class="btn solid" type="button" id="send">Send order</button><button class="btn" type="button" id="fail">Send failing order</button><button class="btn" type="button" id="retry" disabled>Retry failed</button></div>
 <p class="log" id="log" aria-live="polite">Nothing sent yet.</p>
 </div></div>
+<div class="demo" id="calls"><h2>Call it. <span>See a Twilio call become a summary.</span></h2><div class="box">
+<div>A demo with a made-up shop support call. No real call is placed.</div>
+<ol class="flow"><li><b>&#128222;</b>Dial</li><li><b>&#128276;</b>Ring</li><li><b>&#128221;</b>Transcribe</li><li><b>&#128274;</b>Redact</li><li><b>&#128190;</b>Save</li></ol>
+<div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p id="said" class="said">Press a button to start a call.</p>
+<div class="row"><button class="btn solid" type="button" id="call">Start call</button><button class="btn" type="button" id="miss">Call with no answer</button></div>
+<p class="log" id="calllog" aria-live="polite"></p></div></div>
+<style>.flow{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:0;margin:16px 0}.flow li{border:2px solid var(--rim);background:var(--glass);border-radius:14px;padding:8px 2px;text-align:center;font-size:.72rem;font-weight:600;transition:.3s}.flow b{display:block;font-size:1.25rem}.flow li.on{border-color:var(--fill);transform:translateY(-4px)}.flow li.done{border-color:var(--ok)}.flow li.bad{border-color:var(--bad)}
+.wave{display:flex;gap:4px;align-items:center;justify-content:center;height:44px}.wave i{width:5px;height:6px;border-radius:5px;background:var(--fill);opacity:.35}.wave.live i{opacity:1;animation:talk .7s ease-in-out infinite alternate}.wave.live i:nth-child(3n){animation-delay:-.2s}.wave.live i:nth-child(3n+1){animation-delay:-.45s}.wave.live i:nth-child(5n){animation-delay:-.6s}@keyframes talk{to{height:38px}}
+.said{background:var(--bg);border-radius:14px;padding:12px 14px;min-height:5em;margin:8px 0 14px;font-size:.95rem}.said mark{background:var(--ink);color:var(--ink);border-radius:4px;padding:0 3px;user-select:none}
+@media (prefers-reduced-motion:reduce){.wave.live i{animation:none;height:22px}}</style>
+<script>
+(()=>{const g=id=>document.getElementById(id),st=[...document.querySelectorAll('.flow li')],w=document.querySelector('.wave'),wait=t=>new Promise(r=>setTimeout(r,t));
+const step=(i,t)=>{st.forEach((e,k)=>e.className=k<i?'done':k===i?'on':'');g('calllog').textContent=t};
+async function call(answered){g('call').disabled=g('miss').disabled=true;g('said').textContent='...';
+step(0,'Twilio dials the customer.');await wait(900);step(1,'The phone is ringing.');await wait(1400);
+if(!answered){st[1].className='bad';g('said').textContent='No answer.';g('calllog').textContent='Call not answered, so there is nothing to summarize.'}
+else{step(2,'Speech is turned into text in the background.');w.classList.add('live');
+const text='Customer: Hi, where is my order? My card ends in 0000 and my email is sam@example.com.';
+for(let i=1;i<=text.length;i+=2){g('said').textContent=text.slice(0,i);await wait(30)}g('said').textContent=text;await wait(700);w.classList.remove('live');
+step(3,'Private details are hidden.');g('said').innerHTML='Customer: Hi, where is my order? My card ends in <mark>0000</mark> and my email is <mark>hidden</mark>.';await wait(1600);
+step(4,'The summary is saved.');await wait(700);st.forEach(e=>e.className='done');g('said').textContent='Summary: customer asked about an order. Private details removed.'}
+g('call').disabled=g('miss').disabled=false}
+g('call').onclick=()=>call(true);g('miss').onclick=()=>call(false)})();
+</script>
 <section id="experience"><h2>The work. <span>Software Engineer at CGI, since 2023.</span></h2><div class="cards" tabindex="0"><article class="card"><p class="kicker">Recovery</p><h3>Failed events, saved.</h3><p>Built a MongoDB store for failed Kafka events so they can be retried and recovered.</p></article><article class="card"><p class="kicker">Twilio proof of concept</p><h3>Twilio dialer, with call summaries.</h3><p>Built a POC that transcribes and summarizes calls asynchronously, with LLM redaction, MongoDB storage and a dedicated service that keeps backend APIs isolated from Twilio.</p></article><article class="card"><p class="kicker">AI</p><h3>Tools for AI agents.</h3><p>Build MCP tools that let an AI agent retrieve data from backend APIs.</p></article><article class="card"><p class="kicker">Services</p><h3>Banking microservices.</h3><p>Develop Java and Spring Boot REST microservices for a banking collections platform.</p></article><article class="card"><p class="kicker">Upgrade</p><h3>Routing, repaired.</h3><p>Fixed Kafka message routing that broke during a Spring Boot 2 to 3 upgrade.</p></article></div></section>
 <section id="projects"><h2>Projects. <span>Built from scratch.</span></h2><div class="cards" tabindex="0"><article class="card"><p class="kicker">2026</p><h3>Jarvis. A Java AI coding agent.</h3><p>Java 17 and Spring Boot command-line agent for Claude, OpenAI, Gemini and Groq. Six tools, approval before shell commands, 200+ tests.</p><a href="https://github.com/kalyanbabunannepaga/jarvis" target="_blank" rel="noopener">View code on GitHub ›</a></article><article class="card"><p class="kicker">2023</p><h3>FitConnect. Gym management.</h3><p>Spring Boot REST APIs for members, slot booking, payments and real-time chat, with MongoDB and MySQL.</p></article></div></section>
 <section id="skills"><h2>Skills. <span>Pick a category.</span></h2><div class="row chips" id="chips"></div><ul class="tags" id="tags"><li>Java</li><li>Spring Boot</li><li>Apache Kafka</li><li>Microservices</li><li>PostgreSQL</li><li>MongoDB</li><li>Docker</li><li>Kubernetes</li><li>AWS</li><li>MCP</li><li>Twilio</li></ul></section>
