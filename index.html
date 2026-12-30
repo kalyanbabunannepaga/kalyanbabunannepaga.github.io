@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalyan Babu Nannepaga, Java backend engineer</title>
+<meta name="claude:search" content="Portfolio page for Kalyan Babu Nannepaga, a Java backend engineer. It has a clickable event-flow demo, skills, projects, experience, awards and contact links, with light and dark themes.">
+<meta name="description" content="Java backend engineer in Hyderabad: Spring Boot, Kafka, microservices and AI tooling.">
+<style>
+/* layout: centred hero, then "Title. Subtitle." headings over swipeable card rows */
+:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--accent:#0066cc;--fill:#0071e3;--ok:#0f8a5f;--bad:#c2410c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1d1d1f;--ink:#f5f5f7;--muted:#a1a1a6;--line:#424245;--accent:#4da3ff;--ok:#3ed39b;--bad:#ff9a62;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--card:#1d1d1f;--ink:#f5f5f7;--muted:#a1a1a6;--line:#424245;--accent:#4da3ff;--ok:#3ed39b;--bad:#ff9a62;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;padding:11px 12px;font-size:13px;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none}nav button{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer}
+section,.demo,footer{max-width:1000px;margin:auto;padding:40px 20px 0;scroll-margin-top:50px}
+h1{font-size:clamp(2.5rem,9vw,5rem);line-height:1.05;letter-spacing:-.03em;margin:6px 0 12px;text-wrap:balance}
+h2{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 18px}h2 span{color:var(--muted)}
+h3{margin:0 0 8px;font-size:1.3rem;line-height:1.2;letter-spacing:-.01em}a{color:var(--accent)}
+.hero{text-align:center}.hero img{width:168px;height:168px;border-radius:50%}
+.role{margin:14px 0 0;font-weight:600;color:var(--muted)}.lead{font-size:clamp(1.15rem,3vw,1.5rem);line-height:1.35;max-width:34ch;margin:0 auto 22px}
+.row{display:flex;flex-wrap:wrap;gap:10px}.hero .row{justify-content:center}
+.btn{font:inherit;font-size:15px;border:1px solid var(--fill);background:none;color:var(--accent);border-radius:99px;padding:8px 18px;cursor:pointer;text-decoration:none}
+.btn.solid{background:var(--fill);color:#fff}.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--fill);outline-offset:2px}
+.box,.card{background:var(--card);border-radius:22px;box-shadow:0 6px 24px -14px #0004}.box{padding:24px}
+.pipe{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.node{background:var(--bg);border:2px solid transparent;border-radius:16px;padding:14px 4px;text-align:center;font-weight:600;font-size:.85rem;transition:.25s}.node small{display:block;color:var(--muted);font-weight:400}
+.node.on{border-color:var(--fill)}.node.err{border-color:var(--bad)}.node.good{border-color:var(--ok)}.store{grid-column:3}.log{min-height:3em;color:var(--muted);margin:12px 0 0;font-size:.95rem}
+.chips button{font:inherit;font-size:14px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:6px 16px;cursor:pointer}.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tags{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px}.tags li{background:var(--card);border-radius:14px;padding:10px 16px;font-weight:600}
+.cards{display:grid;grid-auto-flow:column;grid-auto-columns:min(82%,310px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 26px;margin:0 -4px}
+.card{scroll-snap-align:start;padding:24px;min-height:260px;transition:transform .3s;display:flex;flex-direction:column}.card:hover{transform:scale(1.02)}
+.card p{color:var(--muted);margin:0 0 14px}.card a{margin-top:auto}
+.kicker{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 6px;text-transform:uppercase}
+footer{color:var(--muted);font-size:13px;padding-block:32px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+/* glass: translucent panels, bright rim, soft colour behind */
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(38% 30% at 22% 26%,#7cc4ff99,transparent 70%),radial-gradient(34% 28% at 80% 34%,#c7a6ff99,transparent 70%),radial-gradient(40% 30% at 30% 74%,#ffb3c799,transparent 70%),radial-gradient(34% 28% at 78% 80%,#8ff0d899,transparent 70%);animation:float 18s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(5%,-4%) scale(1.08)}}
+:root{--glass:#ffffff80;--rim:#ffffffd9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:#1d1d2299;--rim:#ffffff2e}}
+:root[data-theme="dark"]{--glass:#1d1d2299;--rim:#ffffff2e}
+.box,.card,.tags li,.node,.btn:not(.solid),.chips button:not([aria-pressed="true"]),nav{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
+.box,.card,.tags li,.chips button,.btn{border:1px solid var(--rim);box-shadow:inset 0 1px 0 var(--rim),0 10px 30px -16px #0005}
+.node{border-color:var(--rim)}
+nav{position:sticky;top:8px;margin:8px auto 0;width:max-content;max-width:calc(100% - 16px);border:1px solid var(--rim);border-radius:99px;box-shadow:inset 0 1px 0 var(--rim),0 8px 24px -12px #0006;padding:10px 18px}
+.btn.solid{background:linear-gradient(180deg,#2b8cf0,#0066cc)}
+.hero img{border:5px solid var(--rim);box-shadow:0 16px 40px -16px #0007}
+@media (prefers-reduced-transparency:reduce){.box,.card,.tags li,.node,.btn:not(.solid),nav{background:var(--card);backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a><button id="theme" type="button">Theme</button></nav>
+<main>
+<section class="hero"><img src="photo.jpg" alt="Kalyan Babu Nannepaga" width="168" height="168">
+<p class="role">Java Backend Engineer · Hyderabad</p><h1>Kalyan Babu Nannepaga</h1>
+<p class="lead">Spring Boot, Kafka and AI tooling. Three years of building backend services for banking.</p>
+<div class="row"><button class="btn solid" type="button" id="open-cv">View resume</button><a class="btn" href="https://github.com/kalyanbabunannepaga" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://linkedin.com/in/kalyannannepaga" target="_blank" rel="noopener">LinkedIn</a></div>
+</section>
+<div class="demo">
+<h2>Try it. <span>See a failed event recover.</span></h2><div class="box">
+<div>A demo with an online shop order. Send an order, or make one fail.</div>
+<div class="pipe">
+<div class="node" id="n1">Order service<small>sends event</small></div>
+<div class="node" id="n2">Kafka topic<small>holds event</small></div>
+<div class="node" id="n3">Email service<small>handles event</small></div>
+<div class="node store" id="n4">Failed-event store<small><span id="count">0</span> waiting</small></div>
+</div>
+<div class="row"><button class="btn solid" type="button" id="send">Send order</button><button class="btn" type="button" id="fail">Send failing order</button><button class="btn" type="button" id="retry" disabled>Retry failed</button></div>
+<p class="log" id="log" aria-live="polite">Nothing sent yet.</p>
+</div></div>
+<section id="experience"><h2>The work. <span>Software Engineer at CGI, since 2023.</span></h2><div class="cards" tabindex="0"><article class="card"><p class="kicker">Recovery</p><h3>Failed events, saved.</h3><p>Built a MongoDB store for failed Kafka events so they can be retried and recovered.</p></article><article class="card"><p class="kicker">AI</p><h3>Tools for AI agents.</h3><p>Build MCP tools that let an AI agent retrieve data from backend APIs.</p></article><article class="card"><p class="kicker">Services</p><h3>Banking microservices.</h3><p>Develop Java and Spring Boot REST microservices for a banking collections platform.</p></article><article class="card"><p class="kicker">Upgrade</p><h3>Routing, repaired.</h3><p>Fixed Kafka message routing that broke during a Spring Boot 2 to 3 upgrade.</p></article><article class="card"><p class="kicker">Proof of concept</p><h3>Calls, summarised.</h3><p>Built a proof of concept that summarizes phone calls, with sensitive details removed.</p></article></div></section>
+<section id="projects"><h2>Projects. <span>Built from scratch.</span></h2><div class="cards" tabindex="0"><article class="card"><p class="kicker">2026</p><h3>Jarvis. A Java AI coding agent.</h3><p>Java 17 and Spring Boot command-line agent for Claude, OpenAI, Gemini and Groq. Six tools, approval before shell commands, 200+ tests.</p><a href="https://github.com/kalyanbabunannepaga/jarvis" target="_blank" rel="noopener">View code on GitHub ›</a></article><article class="card"><p class="kicker">2023</p><h3>FitConnect. Gym management.</h3><p>Spring Boot REST APIs for members, slot booking, payments and real-time chat, with MongoDB and MySQL.</p></article></div></section>
+<section id="skills"><h2>Skills. <span>Pick a category.</span></h2><div class="row chips" id="chips"></div><ul class="tags" id="tags"><li>Java</li><li>Spring Boot</li><li>Apache Kafka</li><li>Microservices</li><li>PostgreSQL</li><li>MongoDB</li><li>Docker</li><li>Kubernetes</li><li>AWS</li><li>MCP</li></ul></section>
+<section><h2>Recognition. <span>Awards and education.</span></h2><div class="cards" tabindex="0"><article class="card"><p class="kicker">Q3 2026</p><h3>CGI Star Award</h3><p>Individual performance and project delivery.</p></article><article class="card"><p class="kicker">Q1 2025</p><h3>CGI Bronze Medal</h3><p>Performance and contribution.</p></article><article class="card"><p class="kicker">2019 to 2023</p><h3>B.Tech, Electrical Engineering</h3><p>MANIT Bhopal.</p></article></div></section>
+<section id="contact"><h2>Say hello. <span>Open an email.</span></h2><p>Email me at <a href="mailto:kalyanbabunannepaga@gmail.com">kalyanbabunannepaga@gmail.com</a></p><button class="btn solid" type="button" id="copy">Copy email</button></section>
+</main>
+<footer>Kalyan Babu Nannepaga</footer>
+<script>
+const $=id=>document.getElementById(id);
+$('theme').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark'};
+let waiting=0,busy=false;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const nodes=['n1','n2','n3','n4'].map($);
+const mark=(i,c)=>{nodes.forEach(n=>n.classList.remove('on','err','good'));if(i!==null)nodes[i].classList.add(c)};
+const say=t=>$('log').textContent=t;
+function sync(){$('count').textContent=waiting;$('send').disabled=$('fail').disabled=busy;$('retry').disabled=busy||!waiting}
+async function run(fails,isRetry){busy=true;sync();
+if(!isRetry){mark(0,'on');say('The order service sends an event.');await sleep(600)}
+mark(1,'on');say('Kafka holds the event until a service reads it.');await sleep(700);
+if(fails){mark(2,'err');say('The email service fails to handle it.');await sleep(800);waiting++;mark(3,'err');say('The full event is saved, so nothing is lost. Press "Retry failed".')}
+else{mark(2,'good');if(isRetry)waiting--;say(isRetry?'Retry worked. The saved event is now handled.':'The confirmation email is sent.')}
+busy=false;sync()}
+$('send').onclick=()=>run(false);$('fail').onclick=()=>run(true);$('retry').onclick=()=>run(false,true);
+const groups={Main:['Java','Spring Boot','Apache Kafka','Microservices','PostgreSQL','MongoDB','Docker','Kubernetes','AWS','MCP'],Backend:['Java','Spring Boot','Spring MVC','Spring Security','Hibernate/JPA','REST APIs','GraphQL','Microservices'],Messaging:['Apache Kafka','Confluent','Dead-letter topics','Event-driven architecture','Distributed systems'],Data:['PostgreSQL','Oracle','MySQL','MongoDB','Liquibase'],Cloud:['AWS','Docker','Kubernetes','Jenkins','CI/CD','Keycloak (OAuth2/OIDC)'],AI:['MCP','LLM function calling','AI-assisted development (Claude Code)'],Testing:['JUnit 5','Mockito','SonarQube','Git','Maven','Gradle']};
+Object.keys(groups).forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.setAttribute('aria-pressed',!i);b.onclick=()=>{[...$('chips').children].forEach(c=>c.setAttribute('aria-pressed',c===b));$('tags').replaceChildren(...groups[k].map(s=>{const li=document.createElement('li');li.textContent=s;return li}))};$('chips').append(b)});
+$('copy').onclick=async e=>{try{await navigator.clipboard.writeText('kalyanbabunannepaga@gmail.com');e.target.textContent='Copied'}catch{e.target.textContent='Select the address above to copy'}};
+</script>
+<dialog id="cv" aria-label="Resume">
+<div class="bar"><a id="pdf" href="Kalyan_Babu_Nannepaga_Resume.pdf" download hidden>Download PDF</a><button class="btn" type="button" id="close-cv">Close</button></div>
+<img src="resume.png" alt="Resume of Kalyan Babu Nannepaga">
+</dialog>
+<style>dialog{width:min(820px,96vw);max-height:92vh;padding:0;border:0;border-radius:18px;background:#fff;overflow:auto}dialog::backdrop{background:#000a;backdrop-filter:blur(8px)}dialog img{display:block;width:100%}.bar{position:sticky;top:0;display:flex;gap:16px;justify-content:flex-end;align-items:center;padding:10px;background:#f5f5f7}.bar a{color:#0066cc}.bar .btn{color:#0066cc}</style>
+<script>
+document.getElementById('open-cv').onclick=()=>document.getElementById('cv').showModal();
+document.getElementById('close-cv').onclick=()=>document.getElementById('cv').close();
+if(location.hostname.endsWith('github.io'))document.getElementById('pdf').hidden=false;
+</script>
+</body>
+</html>
