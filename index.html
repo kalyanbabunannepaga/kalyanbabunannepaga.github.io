@@ -66,25 +66,18 @@ nav{position:sticky;top:8px;margin:8px auto 0;width:max-content;max-width:calc(1
 <p class="lead">Spring Boot, Kafka and AI tooling. Three years of building backend services for banking.</p>
 <div class="row"><button class="btn solid" type="button" id="open-cv">View resume</button><a class="btn" href="https://github.com/kalyanbabunannepaga" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://linkedin.com/in/kalyannannepaga" target="_blank" rel="noopener">LinkedIn</a></div>
 </section>
-<div class="demo">
-<h2>Try it. <span>See a failed event recover.</span></h2><div class="box">
-<div>A demo with an online shop order. Watch it succeed, fail and retry. Tap to pause.</div>
-<div class="pipe">
-<div class="node" id="n1">Order service<small>sends event</small></div>
+<section id="experience"><h2>The work. <span>Software Engineer at CGI, since 2023.</span></h2><p class="lead">Java and Spring Boot microservices for a banking collections and credit-recovery platform.</p><div class="cards"><article class="card"><p class="kicker">Recovery</p><h3>Failed events, saved.</h3><p>Failed events are retried with a configured BackOff. I proposed a MongoDB failed-event collection in place of dead-letter topics. It packs each event with its topic details and error, and is used across multiple services.</p><div class="lab"><div class="pipe">
+<div class="node" id="n1">Collections service<small>sends event</small></div>
 <div class="node" id="n2">Kafka topic<small>holds event</small></div>
-<div class="node" id="n3">Email service<small>handles event</small></div>
+<div class="node" id="n3">Consumer service<small>updates account</small></div>
 <div class="node store" id="n4">Failed-event store<small><span id="count">0</span> waiting</small></div>
 </div>
-<div class="row"><button class="btn solid" type="button" id="send">Send order</button><button class="btn" type="button" id="fail">Send failing order</button><button class="btn" type="button" id="retry" disabled>Retry failed</button></div>
-<p class="log" id="log" aria-live="polite">Nothing sent yet.</p>
-</div></div>
-<div class="demo" id="calls"><h2>Call it. <span>See a Twilio call become a summary.</span></h2><div class="box">
-<div>A demo with a made-up shop support call. No real call is placed. Tap to pause.</div>
-<div class="tile" id="tile" aria-hidden="true"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg></b><span>Ready</span></div>
+<div class="packed" id="packed"><b>failed-event-collection</b><span>Topic details</span><span>Error</span><span>Event</span></div><div class="lab-row"><button class="btn solid" type="button" id="send">Send payment event</button><button class="btn" type="button" id="fail">Send failing event</button><button class="btn" type="button" id="retry" disabled>Retry failed</button></div>
+<p class="log" id="log" aria-live="polite">Nothing sent yet.</p></div></article><article class="card"><p class="kicker">Twilio proof of concept</p><h3>Calls, summarized.</h3><p>Real calls are transcribed and summarized in the background, with private data redacted.</p><div class="lab"><div class="tile" id="tile" aria-hidden="true"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg></b><span>Ready</span></div>
 <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <p id="said" class="said">The call starts on its own.</p>
-<div class="row"><button class="btn solid" type="button" id="call">Start call</button><button class="btn" type="button" id="miss">Call with no answer</button></div>
-<p class="log" id="calllog" aria-live="polite"></p></div></div>
+<div class="lab-row"><button class="btn solid" type="button" id="call">Start call</button><button class="btn" type="button" id="miss">Call with no answer</button></div>
+<p class="log" id="calllog" aria-live="polite"></p></div></article><article class="card"><p class="kicker">AI</p><h3>Tools for AI agents.</h3><p>MCP tools that let a customer-facing agent retrieve account data. Claude Code was picked to speed up development.</p><div class="lab"><div class="seq"><ol class="steps"><li>Customer asks</li><li>Agent picks a tool</li><li>MCP tool calls the API</li><li>Account data returns</li><li>Agent answers</li></ol><div class="lab-row"><button class="btn solid" type="button">Play the request</button></div></div></div></article><article class="card"><p class="kicker">Production fixes</p><h3>Kafka, repaired.</h3><p>I fixed a live dead-letter queue misconfiguration, and routing broken by a Spring Boot 2 to 3 upgrade.</p><div class="lab"><div class="seq"><ol class="steps"><li>Upgrade to Spring Boot 3</li><li>Message routing breaks</li><li>Cause: missing routeId</li><li>Unique route IDs added</li><li>Messages routed again</li></ol><div class="lab-row"><button class="btn solid" type="button">Play the routing fix</button></div></div></div></article></div></section>
 <style>.tile{width:132px;height:132px;margin:18px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:32px;border:3px solid var(--rim);background:var(--glass);font-weight:600;transition:border-color .3s}.tile b{font-size:3.4rem;line-height:1.2}.tile.on{border-color:var(--fill)}.tile.done{border-color:var(--ok)}.tile.bad{border-color:var(--bad)}.tile.flip b{animation:pop .45s ease-out}@keyframes pop{from{transform:perspective(400px) rotateY(-180deg) scale(.3);opacity:0}70%{transform:perspective(400px) rotateY(12deg) scale(1.15)}}@media (prefers-reduced-motion:reduce){.tile.flip b{animation:none}}
 .wave{display:flex;gap:4px;align-items:center;justify-content:center;height:44px}.wave i{width:5px;height:6px;border-radius:5px;background:var(--fill);opacity:.35}.wave.live i{opacity:1;animation:talk .7s ease-in-out infinite alternate}.wave.live i:nth-child(3n){animation-delay:-.2s}.wave.live i:nth-child(3n+1){animation-delay:-.45s}.wave.live i:nth-child(5n){animation-delay:-.6s}@keyframes talk{to{height:38px}}
 .said{background:var(--bg);border-radius:14px;padding:12px 14px;min-height:5em;margin:8px 0 14px;font-size:.95rem}.said mark{background:var(--ink);color:var(--ink);border-radius:4px;padding:0 3px;user-select:none}
@@ -98,15 +91,14 @@ async function call(answered){g('call').disabled=g('miss').disabled=true;g('said
 step(0,'Twilio dials the customer.');await wait(900);step(1,'The phone is ringing.');await wait(1400);
 if(!answered){show(icon('cross'),'No answer','bad');g('said').textContent='No answer.';g('calllog').textContent='Call not answered, so there is nothing to summarize.'}
 else{step(2,'Speech is turned into text in the background.');w.classList.add('live');
-const text='Customer: Hi, where is my order? My card ends in 0000 and my email is sam@example.com.';
+const text='Customer: Hi, I am calling about my overdue payment. My card ends in 0000 and my email is sam@example.com.';
 for(let i=1;i<=text.length;i+=2){g('said').textContent=text.slice(0,i);await wait(30)}g('said').textContent=text;await wait(700);w.classList.remove('live');
-step(3,'Private details are hidden.');g('said').innerHTML='Customer: Hi, where is my order? My card ends in <mark>0000</mark> and my email is <mark>hidden</mark>.';await wait(1600);
-step(4,'The summary is saved.');await wait(700);show(icon('check'),'Saved','done');g('said').textContent='Summary: customer asked about an order. Private details removed.'}
+step(3,'Private details are hidden.');g('said').innerHTML='Customer: Hi, I am calling about my overdue payment. My card ends in <mark>0000</mark> and my email is <mark>hidden</mark>.';await wait(1600);
+step(4,'The summary is saved.');await wait(700);show(icon('check'),'Saved','done');g('said').textContent='Summary: customer called about an overdue payment. Private details removed.'}
 g('call').disabled=g('miss').disabled=false}
 g('call').onclick=()=>call(true);g('miss').onclick=()=>call(false)})();
 </script>
-<section id="experience"><h2>The work. <span>Software Engineer at CGI, since 2023.</span></h2><div class="cards" tabindex="0"><article class="card"><p class="kicker">Recovery</p><h3>Failed events, saved.</h3><p>Built a MongoDB store for failed Kafka events so they can be retried and recovered.</p></article><article class="card"><p class="kicker">Twilio proof of concept</p><h3>Twilio dialer, with call summaries.</h3><p>Built a POC that transcribes and summarizes calls asynchronously, with LLM redaction, MongoDB storage and a dedicated service that keeps backend APIs isolated from Twilio.</p></article><article class="card"><p class="kicker">AI</p><h3>Tools for AI agents.</h3><p>Build MCP tools that let an AI agent retrieve data from backend APIs.</p></article><article class="card"><p class="kicker">Services</p><h3>Banking microservices.</h3><p>Develop Java and Spring Boot REST microservices for a banking collections platform.</p></article><article class="card"><p class="kicker">Upgrade</p><h3>Routing, repaired.</h3><p>Fixed Kafka message routing that broke during a Spring Boot 2 to 3 upgrade.</p></article></div></section>
-<section id="projects"><h2>Projects. <span>Built from scratch.</span></h2><div class="cards" tabindex="0"><article class="card"><p class="kicker">2026</p><h3>Jarvis. A Java AI coding agent.</h3><p>Java 17 and Spring Boot command-line agent for Claude, OpenAI, Gemini and Groq. Six tools, approval before shell commands, 200+ tests.</p><a href="https://github.com/kalyanbabunannepaga/jarvis" target="_blank" rel="noopener">View code on GitHub ›</a><div class="mini" data-k="jarvis"><div class="tile" aria-live="polite"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></b><span>Demo</span></div><div class="row"><button class="btn solid" type="button" data-ok="1">Play</button><button class="btn" type="button" data-ok="0">Show failure</button></div></div></article><article class="card"><p class="kicker">2026</p><h3>FitConnect. Gym class booking.</h3><p>Three Java 21 and Spring Boot services with PostgreSQL, Kafka, Redis, an Angular UI and an AI assistant, running on Google Cloud. When 200 people race for 20 seats, exactly 20 get in. Load-tested with 80 members at once, no errors. 90+ tests.</p><a href="https://fitconnect-app.duckdns.org" target="_blank" rel="noopener">Open the live app ›</a><p style="font-size:13px;margin:2px 0 8px">Not loading? Try the <a style="display:inline;margin:0;font-size:inherit" href="https://fitconnect-gpl4.onrender.com" target="_blank" rel="noopener">backup site</a>; its first visit can take two minutes.</p><a style="margin-top:0" href="https://github.com/kalyanbabunannepaga/fitconnect" target="_blank" rel="noopener">View code on GitHub ›</a><div class="mini" data-k="fit"><div class="tile" aria-live="polite"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></b><span>Demo</span></div><div class="row"><button class="btn solid" type="button" data-ok="1">Play</button><button class="btn" type="button" data-ok="0">Show failure</button></div></div></article></div></section>
+<section id="projects"><h2>Projects. <span>Built from scratch.</span></h2><div class="cards" tabindex="0"><article class="card"><p class="kicker">2026</p><h3>Jarvis. A Java AI coding agent.</h3><p>Java 17 and Spring Boot command-line agent for Claude, OpenAI, Gemini and Groq. A ReAct loop over six tools, context trimming, approval before shell commands and 200+ tests.</p><a href="https://github.com/kalyanbabunannepaga/jarvis" target="_blank" rel="noopener">View code on GitHub ›</a><div class="lab"><div class="seq"><ol class="steps"><li>You ask it to fix a test</li><li>It reads the project</li><li>It edits the file</li><li>It asks before running a command</li><li>It runs the tests and reports</li></ol><div class="lab-row"><button class="btn solid" type="button">Play a task</button></div></div></div></article><article class="card"><p class="kicker">2026</p><h3>FitConnect. Gym class booking.</h3><p>Three Java 21 and Spring Boot services with PostgreSQL, Kafka, Redis, an Angular UI and an AI assistant, running on Google Cloud. When 200 people race for 20 seats, exactly 20 get in. Booking events go through a transactional outbox and Kafka. Load-tested with 80 concurrent members at about 200 requests a second, with no errors. 90+ tests.</p><a href="https://fitconnect-app.duckdns.org" target="_blank" rel="noopener">Open the live app ›</a><a href="https://github.com/kalyanbabunannepaga/fitconnect" target="_blank" rel="noopener">View code on GitHub ›</a><div class="lab" id="flab"><div class="stats" aria-live="polite"><div><strong id="fin">0</strong>seats held</div><div><strong id="fout">0</strong>turned away</div><div><strong>20</strong>seats</div></div><div class="dots" id="dots" aria-hidden="true"></div><p class="verdict" id="verdict" aria-live="polite">200 people are about to tap Book.</p><div class="lab-row"><button class="btn solid" type="button" id="frun">Start the race</button><button class="btn" type="button" id="fbad">Race without the check</button></div></div></article></div></section>
 <section id="skills"><h2>Skills. <span>Pick a category.</span></h2><div class="row chips" id="chips"></div><ul class="tags" id="tags"><li>Java</li><li>Spring Boot</li><li>Apache Kafka</li><li>Microservices</li><li>PostgreSQL</li><li>MongoDB</li><li>Docker</li><li>Kubernetes</li><li>AWS</li><li>MCP</li><li>Twilio</li></ul></section>
 <section><h2>Recognition. <span>Awards and education.</span></h2><div class="campus"><b aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cap"/></svg></b><div><p>2019 to 2023</p><h3>Maulana Azad National Institute of Technology (NIT), Bhopal</h3><p>B.Tech, Electrical Engineering</p></div></div><div class="cards" tabindex="0"><a class="card" style="color:inherit;text-decoration:none;display:block" href="https://www.linkedin.com/feed/update/urn:li:activity:7505678766560477184/" target="_blank" rel="noopener"><p class="kicker">Q3 2026</p><h3>CGI Star Award</h3><p>Individual performance and project delivery.</p><p style="color:var(--fill);font-weight:600">See the LinkedIn post ›</p></a><a class="card" style="color:inherit;text-decoration:none;display:block" href="https://www.linkedin.com/feed/update/urn:li:activity:7295680450901983233/" target="_blank" rel="noopener"><p class="kicker">Q1 2025</p><h3>CGI Bronze Medal</h3><p>Performance and contribution.</p><p style="color:var(--fill);font-weight:600">See the LinkedIn post ›</p></a></div></section>
 <section id="contact"><h2>Say hello. <span>Open an email.</span></h2><p>Email me at <a href="mailto:kalyanbabunannepaga@gmail.com">kalyanbabunannepaga@gmail.com</a></p><button class="btn solid" type="button" id="copy">Copy email</button></section>
@@ -120,16 +112,18 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const nodes=['n1','n2','n3','n4'].map($);
 const mark=(i,c)=>{nodes.forEach(n=>n.classList.remove('on','err','good'));if(i!==null)nodes[i].classList.add(c)};
 const say=t=>$('log').textContent=t;
-function sync(){$('count').textContent=waiting;$('send').disabled=$('fail').disabled=busy;$('retry').disabled=busy||!waiting}
+function sync(){$('packed').classList.toggle('full',!!waiting);$('count').textContent=waiting;$('send').disabled=$('fail').disabled=busy;$('retry').disabled=busy||!waiting}
 const msg=document.createElement('i');msg.id='msg';msg.setAttribute('aria-hidden','true');document.querySelector('.pipe').append(msg);
 const fly=(i,name,state='')=>{const n=nodes[i];msg.innerHTML=icon(name);msg.className='show '+state;msg.style.transform=`translate(${n.offsetLeft+n.offsetWidth/2-19}px,${n.offsetTop-19}px)`};
 async function run(fails,isRetry){busy=true;sync();
 msg.style.transition='none';fly(isRetry?3:0,'mail');msg.offsetWidth;msg.style.transition='';
-if(!isRetry){mark(0,'on');say('The order service sends an event.');await sleep(700);fly(1,'mail');await sleep(800);mark(1,'on');say('Kafka holds the event until a service reads it.');await sleep(600)}
+if(!isRetry){mark(0,'on');say('The collections service sends a payment event.');await sleep(700);fly(1,'mail');await sleep(800);mark(1,'on');say('Kafka holds the event until a service reads it.');await sleep(600)}
 else{mark(3,'on');say('The saved event is sent again.');await sleep(600)}
 fly(2,'mail');await sleep(800);
-if(fails){mark(2,'err');fly(2,'cross','bad');say('Delivery failed. The email service could not handle it.');await sleep(1200);fly(3,'mail','bad');await sleep(800);waiting++;mark(3,'err');say('The full event is saved, so nothing is lost. It will be retried.')}
-else{mark(2,'good');fly(2,'check','ok');if(isRetry)waiting--;say(isRetry?'Retry worked. The saved event is now delivered.':'Delivered. The confirmation email is sent.')}
+if(fails){mark(2,'err');fly(2,'cross','bad');say('Processing failed. The consumer service could not update the account.');await sleep(1200);
+for(let n=1;n<=3;n++){mark(null);say('Backoff: waiting before retry '+n+'.');await sleep(800);mark(2,'err');fly(2,'cross','bad');say('Retry '+n+' failed.');await sleep(600)}
+fly(3,'mail','bad');await sleep(800);waiting++;mark(3,'err');say('Retries are used up. The event is saved with its topic details and error, to be retried later.')}
+else{mark(2,'good');fly(2,'check','ok');if(isRetry)waiting--;say(isRetry?'Retry worked. The account is now updated.':'Delivered. The account is updated.')}
 busy=false;sync()}
 $('send').onclick=()=>run(false);$('fail').onclick=()=>run(true);$('retry').onclick=()=>run(false,true);
 const groups={Main:['Java','Spring Boot','Apache Kafka','Microservices','PostgreSQL','MongoDB','Docker','Kubernetes','AWS','MCP','Twilio'],Backend:['Java','Spring Boot','Spring MVC','Spring Security','Hibernate/JPA','REST APIs','GraphQL','Microservices'],Messaging:['Apache Kafka','Confluent','Dead-letter topics','Event-driven architecture','Distributed systems'],Data:['PostgreSQL','Oracle','MySQL','MongoDB','Liquibase'],Cloud:['AWS','Docker','Kubernetes','Jenkins','CI/CD','Keycloak (OAuth2/OIDC)'],AI:['MCP','LLM function calling','AI-assisted development (Claude Code)'],Testing:['JUnit 5','Mockito','SonarQube','Git','Maven','Gradle']};
@@ -145,26 +139,6 @@ $('copy').onclick=async e=>{try{await navigator.clipboard.writeText('kalyanbabun
 document.getElementById('open-cv').onclick=()=>{const d=document.getElementById('cv');d.showModal();d.scrollTop=0}
 document.getElementById('close-cv').onclick=()=>document.getElementById('cv').close();
 if(/(github\.io|vercel\.app)$/.test(location.hostname))document.getElementById('pdf').hidden=false;
-</script>
-<style>.mini .tile{margin:14px auto}.mini .row{justify-content:center}</style>
-<script>
-(()=>{const D={jarvis:{ok:[['chat','You ask'],['bulb','Thinking'],['tool','Picks a tool'],['hand','You approve'],['check','Done']],no:[['chat','You ask'],['bulb','Thinking'],['hand','Asks you'],['cross','Not approved']]},
-fit:{ok:[['user','Member'],['calendar','Books a slot'],['card','Pays'],['chat','Chats'],['check','Confirmed']],no:[['user','Member'],['calendar','Books a slot'],['card','Pays'],['cross','Payment failed']]}};
-document.querySelectorAll('.mini').forEach(m=>{const t=m.querySelector('.tile'),btns=m.querySelectorAll('button');
-btns.forEach(x=>x.onclick=async()=>{btns.forEach(y=>y.disabled=true);const ok=x.dataset.ok==='1',list=D[m.dataset.k][ok?'ok':'no'];
-for(let i=0;i<list.length;i++){t.className='tile '+(i<list.length-1?'on':ok?'done':'bad');t.firstElementChild.innerHTML=icon(list[i][0]);t.lastElementChild.textContent=list[i][1];void t.offsetWidth;t.classList.add('flip');await new Promise(r=>setTimeout(r,900))}
-btns.forEach(y=>y.disabled=false)})})})();
-</script>
-<style>.demo .box .row,.mini .row{display:none}.demo .box,.mini{cursor:pointer}.paused{opacity:.7}</style>
-<script>
-(()=>{const wait=t=>new Promise(r=>setTimeout(r,t)),q=s=>document.querySelector(s);
-function loop(area,btns){let seen=false,paused=false;new IntersectionObserver(e=>seen=e[0].isIntersecting,{threshold:.3}).observe(area);
-area.addEventListener('click',e=>{if(!e.isTrusted)return;paused=!paused;area.classList.toggle('paused',paused)});
-(async()=>{let i=0;for(;;){await wait(400);if(!seen||paused||document.hidden||btns.some(b=>b.id!=='retry'&&b.disabled))continue;const b=btns[i%btns.length];if(b.disabled)continue;b.click();i++;
-do{await wait(400)}while(btns[0].disabled);await wait(2200)}})()}
-loop(q('#n1').closest('.box'),[q('#send'),q('#fail'),q('#retry')]);
-loop(q('#calls .box'),[q('#call'),q('#miss')]);
-document.querySelectorAll('.mini').forEach(m=>loop(m,[...m.querySelectorAll('button')]))})();
 </script>
 <style>.college{display:inline-block;margin:4px 0 10px;padding:8px 18px;border-radius:99px;font-weight:700;color:#fff;background:linear-gradient(100deg,#0066cc,#7a3fd0)}
 .campus{display:flex;gap:16px;align-items:center;text-align:left;margin:0 0 16px;padding:22px;border-radius:24px;color:#fff;background:linear-gradient(120deg,#0066cc,#7a3fd0)}.campus b{font-size:2.8rem}.campus h3{margin:4px 0;color:#fff}.campus p{margin:0;color:#fff}</style>
@@ -191,5 +165,53 @@ h1,section h2,.demo h2{text-wrap:balance}
 h1,section h2,.demo h2,section h2 span,.demo h2 span{background:linear-gradient(90deg,#0a84ff,#7a3fd0,#e0457b,#0a9f8a,#0a84ff) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flowtext 8s linear infinite}
 @keyframes flowtext{to{background-position:150% 0}}@media (prefers-reduced-motion:reduce){h1,section h2,.demo h2,h2 span{animation:none}}</style>
 <style>:root[data-theme="dark"] :is(h1,section h2,.demo h2,section h2 span,.demo h2 span){background-image:linear-gradient(90deg,#6cc4ff,#c4a5ff,#ff9ccf,#6ff0d8,#6cc4ff)}</style>
+<style>#projects .card:hover{transform:none}#projects .card{min-width:0}.lab{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}.term,.src{background:#111318;color:#e6e6e6;border-radius:14px;padding:12px 14px;font:12px/1.55 ui-monospace,Menlo,monospace;margin:0}.term{height:250px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.src{overflow:auto;margin-top:8px}.term span{display:block;animation:rise .35s ease-out}@keyframes rise{from{opacity:0;transform:translateY(6px)}}@media (prefers-reduced-motion:reduce){.term span,.dots i.in,.dots i.out{animation:none}.dots i{transition:none}}.term .y{color:#f5c451}.term .g{color:#5fd39b}.term .d{color:#9aa0aa}.lab-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.lab [hidden]{display:none}.lab .note{font-size:12px;margin:0 0 8px}.lab summary{cursor:pointer;color:var(--accent);font-size:14px}.stats{display:flex;gap:8px;text-align:center;font-size:12px}.stats div{flex:1}.stats strong{display:block;font-size:26px}.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:12px 0}.dots i{aspect-ratio:1;border-radius:50%;background:var(--line);transition:background-color .35s ease,opacity .35s ease}.dots i.in,.dots i.out{animation:seat .45s ease-out}@keyframes seat{50%{transform:scale(1.45)}}.stats strong{font-variant-numeric:tabular-nums}.dots i.in{background:var(--ok)}.dots i.out{background:var(--bad);opacity:.45}.verdict{min-height:3em}</style>
+<script>
+(()=>{const g=id=>document.getElementById(id),wait=t=>new Promise(r=>setTimeout(r,t));
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const SEATS=20,PEOPLE=200,dots=Array.from({length:PEOPLE},()=>g('dots').appendChild(document.createElement('i')));
+async function race(checked){g('frun').disabled=g('fbad').disabled=true;dots.forEach(d=>d.className='');g('fin').textContent=g('fout').textContent=0;g('verdict').textContent='Racing...';
+const order=dots.map(d=>[Math.random(),d]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);let booked=0,held=0,out=0;
+let seen=0;for(let i=0;i<PEOPLE;i++){if(i%8===0)seen=booked;
+const d=order[i],ok=(checked?booked:seen)<SEATS;if(ok){booked++;held++}else out++;d.className=ok?'in':'out';
+if(i%2){g('fin').textContent=held;g('fout').textContent=out;if(!calm.matches)await new Promise(requestAnimationFrame)}}
+g('verdict').textContent=held===SEATS?'Exactly 20 got in. The check and the booking happen as one step.':held+' people got 20 seats. Each checked before the others had saved. My code prevents this.';
+g('frun').disabled=g('fbad').disabled=false}
+g('frun').onclick=()=>race(true);g('fbad').onclick=()=>race(false)})();
+</script>
+<style>#experience .lead{margin:0 0 16px;max-width:none}@media (min-width:760px){#experience .cards{grid-template-columns:1fr 1fr}}#experience .card:hover{transform:none}#experience .card,#projects .card{min-width:0}.card .lab{margin-top:auto}#projects .card a{margin-top:0}#projects .card .lab{margin-top:auto;padding-top:16px}.card .lab .pipe{grid-template-columns:1fr 1fr}.card .lab .store{grid-column:auto}.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:s}.steps li{counter-increment:s;background:var(--bg);border:2px solid transparent;border-radius:14px;padding:9px 12px;font-size:.9rem;font-weight:600;transition:border-color .35s,translate .35s}.steps li::before{content:counter(s);display:inline-block;width:1.6em;color:var(--muted)}.steps li.on{border-color:var(--fill);translate:6px 0}.steps li.done{border-color:var(--ok)}@media (prefers-reduced-motion:reduce){.steps li{transition:none}}</style>
+<script>
+document.querySelectorAll('.seq').forEach(q=>{const b=q.querySelector('button'),li=[...q.querySelectorAll('li')];
+b.onclick=async()=>{b.disabled=true;li.forEach(x=>x.className='');for(const x of li){x.className='on';await new Promise(r=>setTimeout(r,800));x.className='done'}b.disabled=false}});
+</script>
+<script>
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const wait=t=>new Promise(r=>setTimeout(r,t)),g=id=>document.getElementById(id);
+document.querySelectorAll('#experience .lab,#projects .lab').forEach(lab=>{let seen=false,paused=false,i=0;
+new IntersectionObserver(e=>seen=e[0].isIntersecting,{threshold:.3}).observe(lab);
+/* a visitor's tap takes over: tap the demo again (not a button) to resume */
+lab.addEventListener('click',e=>{if(!e.isTrusted||e.target.closest('details'))return;paused=!!e.target.closest('button')||!paused;lab.classList.toggle('paused',paused)});
+const buttons=()=>[...lab.querySelectorAll('.lab-row button')];
+const busy=()=>lab.id==='jlab'?g('jrun').disabled||g('jrun').hidden:buttons()[0].disabled;
+(async()=>{for(;;){await wait(500);if(!seen||paused||document.hidden)continue;
+if(lab.id==='jlab'){if(!g('jy').hidden){await wait(1200);if(!paused)g(i++%2?'jn':'jy').click()}else if(!g('jrun').disabled)g('jrun').click();else continue;
+while(g('jrun').disabled&&g('jy').hidden)await wait(300)}
+else{if(busy())continue;const list=buttons(),b=list[i++%list.length];if(b.disabled)continue;b.click();while(busy())await wait(300)}
+if(g('jy')&&lab.id==='jlab'&&!g('jy').hidden)continue;await wait(2500)}})()})})();
+</script>
+<style>.card{border:2px solid var(--rim);transition:border-color .35s,box-shadow .35s}.card.live{border-color:var(--fill);box-shadow:0 0 0 4px color-mix(in srgb,var(--fill) 22%,transparent),0 18px 40px -18px var(--fill)}.now{display:flex;gap:8px;align-items:center;min-height:3.4em;margin:0 0 12px;padding:8px 12px;border-radius:14px;background:var(--bg);font-size:13px;font-weight:600;white-space:pre-line}.now::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--muted)}.live .now::before{background:var(--fill);animation:blink 1s ease-in-out infinite alternate}@keyframes blink{to{opacity:.25}}.lab{cursor:pointer}@media (prefers-reduced-motion:no-preference){.card .lab .lab-row,.card .lab .log,.card .lab .verdict{display:none}}@media (prefers-reduced-motion:reduce){.card,.now::before{transition:none;animation:none}}</style>
+<script>
+(()=>{const last=t=>t.trim().split('\n').pop().trim();
+document.querySelectorAll('#experience .lab,#projects .lab').forEach(lab=>{const card=lab.closest('.card'),now=document.createElement('p');now.className='now';lab.prepend(now);
+const step=()=>{const q=s=>lab.querySelector(s);
+if(q('.seq')){const on=q('.steps li.on'),all=lab.querySelectorAll('.steps li.done').length;return on?on.textContent:all?'Done':'Up next'}
+if(q('.term'))return q('.term span:last-child')?last(q('.term span:last-child').textContent):'Jarvis is ready';
+return (q('.log')||q('.verdict')).textContent};
+const running=()=>lab.id==='jlab'?!lab.querySelector('#jrun').hidden&&lab.querySelector('#jrun').disabled||!lab.querySelector('#jy').hidden:lab.querySelector('.lab-row button').disabled;
+const paint=()=>{const paused=lab.classList.contains('paused'),t=paused?'Paused. Tap to resume.':step(),live=!paused&&running();
+if(now.textContent!==t)now.textContent=t;card.classList.toggle('live',live)};
+new MutationObserver(paint).observe(lab,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','disabled','hidden']});paint()})})();
+</script>
+<style>.packed{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px;padding:10px 12px;border:2px dashed var(--line);border-radius:14px;font-size:13px;transition:border-color .35s}.packed b{width:100%;color:var(--muted)}.packed span{padding:4px 10px;border-radius:99px;background:var(--bg);opacity:.35;transition:opacity .35s,translate .35s;translate:0 4px}.packed.full{border-style:solid;border-color:var(--bad)}.packed.full span{opacity:1;translate:0 0}.packed.full span:nth-of-type(2){transition-delay:.15s}.packed.full span:nth-of-type(3){transition-delay:.3s}@media (prefers-reduced-motion:reduce){.packed,.packed span{transition:none}}</style>
 </body>
 </html>
